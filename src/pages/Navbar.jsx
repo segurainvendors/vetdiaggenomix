@@ -989,6 +989,11 @@ const Navbar = () => {
             </NavLink>
           </li>
           <li>
+  <NavLink to="/milestones" onClick={() => setMobileOpen(false)}>
+    Milestones
+  </NavLink>
+</li>
+          <li>
             <NavLink to="/contact" onClick={() => setMobileOpen(false)}>
               Contact
             </NavLink>

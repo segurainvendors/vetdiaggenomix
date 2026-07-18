@@ -14,7 +14,7 @@ const Milestones = () => {
     const fetchMilestones = async () => {
       try {
         const response = await fetch(`${BASE_URL}/upload/milestones`);
-        console.log(response)
+        
         const result = await response.json();
         if (response.ok && result.data) {
           // Only pull the image url + id out of each record -- title,
