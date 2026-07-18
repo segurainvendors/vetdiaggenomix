@@ -39,7 +39,9 @@ const CallInvoice = lazy(() => import("./components/CallInvoice.jsx"));
 const ManageMediaPartners = lazy(() => import("./pages/ManageMediaPartners.jsx"));
 const AuthCallback = lazy(() => import("./pages/AuthCallback.jsx"));
 const Achievements = lazy(() => import("./pages/ManageAchievements.jsx"));
+import ManageMilestones from "./pages/ManageMilestones"; // adjust path to match where you saved it
 import { CheckoutProvider } from "./context/CheckoutContext.jsx";
+import Milestones from "./pages/Milestones";
 import ScrollToTop from "./pages/ScrollToTop.jsx";
 const WhatsAppFloat = lazy(() =>
   import("./components/WhatsAppFloat.jsx").then(module => ({
@@ -111,6 +113,7 @@ function App() {
           <Route path="/shop" element={
             <RouteLoader><Shop /></RouteLoader>
           } />
+          <Route path="/milestones" element={<Milestones />} />
 
           <Route path="/product/:id" element={
             <RouteLoader><ProductDetailPage /></RouteLoader>
@@ -188,6 +191,8 @@ function App() {
             <Route path="orders" element={<AdminOrders/>}/>
             <Route path="mediapartners" element={<ManageMediaPartners/>}/>
             <Route path="achievements" element={<Achievements/>}/>
+            <Route path="milestones" element={<ManageMilestones />} />
+
             
 
           </Route>

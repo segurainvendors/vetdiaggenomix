@@ -11,7 +11,7 @@ import {
   
   
 } from "react-icons/fa";
-import { Store , ImagePlus,Trophy} from "lucide-react";
+import { Store , ImagePlus,Trophy, Milestone} from "lucide-react";
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   const location = useLocation();
@@ -50,6 +50,13 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
   icon: <Trophy size={18} />,
   path: "/admin/achievements",
   color: "from-amber-500 to-yellow-600",
+  activeDot: true,
+},
+{
+  name: "Milestones",
+  icon: <Milestone size={18} />,
+  path: "/admin/milestones",
+  color: "from-teal-500 to-cyan-600",
   activeDot: true,
 },
     {

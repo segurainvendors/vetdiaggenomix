@@ -29,7 +29,8 @@ const Navbar = () => {
   const ABOUT_INDEX = 1;
   const SERVICES_INDEX = 2;
   const SHOP_INDEX = 3;
-  const CONTACT_INDEX = 4;
+  const MILESTONES_INDEX = 4;
+  const CONTACT_INDEX = 5;
 
   const links = [
     { name: "Home", path: "/" },
@@ -62,9 +63,11 @@ const Navbar = () => {
       location.pathname.startsWith("/product")
     ) {
       activeIndex = 3;
-    } else if (location.pathname === "/contact") {
-      activeIndex = 4;
-    }
+    } else if (location.pathname === "/milestones") {
+  activeIndex = 4;
+} else if (location.pathname === "/contact") {
+  activeIndex = 5;
+}
 
     const el = navRef.current[activeIndex];
 
@@ -509,10 +512,25 @@ const Navbar = () => {
                     Shop
                   </NavLink>
                 </li>
+                {/* MILESTONES */}
+<li
+  ref={(el) => (navRef.current[4] = el)}
+  data-path="/milestones"
+  className="px-2 py-1"
+>
+  <NavLink
+    to="/milestones"
+    className={({ isActive }) =>
+      isActive ? "text-[#b50b0b]" : "hover:text-[#b50b0b]"
+    }
+  >
+    Milestones
+  </NavLink>
+</li>
 
                 {/* CONTACT */}
                 <li
-                  ref={(el) => (navRef.current[4] = el)}
+                  ref={(el) => (navRef.current[5] = el)}
                   data-path="/contact"
                   className="px-2 py-1"
                 >
