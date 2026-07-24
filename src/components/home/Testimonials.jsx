@@ -15,6 +15,7 @@ import comma from "../../assets/home/Vector 4.png";
 import hero3 from "../../assets/home/Rectangle 22.png";
 
 const BASE_URL = import.meta.env.VITE_BASE_URL;
+const API_URL = import.meta.env.VITE_BASE_URL_ADMIN;
 
 const Testimonials = () => {
   const [reviews, setReviews] = useState([]);
@@ -28,13 +29,24 @@ const Testimonials = () => {
   const prevRef = useRef(null);
   const nextRef = useRef(null);
 
-  // 🔥 Fetch data
+  // 🔥 Fetch data -- both customer reviews and admin-submitted service reviews,
+  // merged into one list since the card markup only needs userName/review/rating.
   useEffect(() => {
     const fetchReviews = async () => {
       try {
         setLoading(true);
-        const res = await axios.get(`${BASE_URL}/reviews`);
-        setReviews(res.data);
+
+        const [customerRes, serviceRes] = await Promise.allSettled([
+          axios.get(`${BASE_URL}/reviews`),
+          axios.get(`${API_URL}/service-reviews`),
+        ]);
+
+        const customerReviews =
+          customerRes.status === "fulfilled" ? customerRes.value.data : [];
+        const serviceReviews =
+          serviceRes.status === "fulfilled" ? serviceRes.value.data : [];
+
+        setReviews([...customerReviews, ...serviceReviews]);
       } catch (err) {
         console.log(err);
       } finally {

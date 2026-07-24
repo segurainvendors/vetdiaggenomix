@@ -11,7 +11,8 @@ import {
   
   
 } from "react-icons/fa";
-import { Store , ImagePlus,Trophy, Milestone} from "lucide-react";
+import { Store, ImagePlus, Trophy, Milestone, Star } from "lucide-react";
+
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   const location = useLocation();
@@ -69,6 +70,14 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       path: "/admin/appointments",
       activeDot: true,
     },
+    
+{
+  name: "Service Reviews",
+  icon: <Star size={18} />,
+  path: "/admin/reviews",
+  color: "from-amber-400 to-orange-500",
+  activeDot: true,
+},
     {
       name: "Orders",
       icon: <FaShoppingCart />,

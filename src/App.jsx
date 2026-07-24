@@ -43,6 +43,7 @@ import ManageMilestones from "./pages/ManageMilestones"; // adjust path to match
 import { CheckoutProvider } from "./context/CheckoutContext.jsx";
 import Milestones from "./pages/Milestones";
 import ScrollToTop from "./pages/ScrollToTop.jsx";
+import ServiceReviews from "./components/ManageReviews.jsx"
 const WhatsAppFloat = lazy(() =>
   import("./components/WhatsAppFloat.jsx").then(module => ({
     default: module.WhatsAppFloat,
@@ -114,6 +115,7 @@ function App() {
             <RouteLoader><Shop /></RouteLoader>
           } />
           <Route path="/milestones" element={<Milestones />} />
+   
 
           <Route path="/product/:id" element={
             <RouteLoader><ProductDetailPage /></RouteLoader>
@@ -192,6 +194,7 @@ function App() {
             <Route path="mediapartners" element={<ManageMediaPartners/>}/>
             <Route path="achievements" element={<Achievements/>}/>
             <Route path="milestones" element={<ManageMilestones />} />
+                   <Route path="reviews" element={<ServiceReviews />} />
 
             
 
