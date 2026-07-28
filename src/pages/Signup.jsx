@@ -263,12 +263,12 @@ const Signup = () => {
           </NavLink>
         </p>
 
-        {/* <div className="w-full flex items-center my-4">
+         <div className="w-full flex items-center my-4">
           <div className="flex-grow h-px bg-gray-300"></div>
           <span className="px-3 text-sm">or</span>
           <div className="flex-grow h-px bg-gray-300"></div>
         </div>
-        <button
+      <button
   type="button"
   onClick={() => {
     window.location.href = `${BASE_URL}/auth/google`;
@@ -281,7 +281,7 @@ const Signup = () => {
     className="w-4 h-4"
   />
   Continue with Google
-</button> */}
+</button>
       </div>
 
       

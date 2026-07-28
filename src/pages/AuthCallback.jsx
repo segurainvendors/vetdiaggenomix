@@ -1,40 +1,31 @@
-import { useEffect } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import toast from "react-hot-toast";
+import { useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
-export default function AuthCallback() {
-  const navigate       = useNavigate();
-  const location       = useLocation();
+const AuthCallback = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const params  = new URLSearchParams(location.search);
-    const token   = params.get("token");
-    const name    = params.get("name");
-    const error   = params.get("error");
+    const token = searchParams.get('token');
+    const isAdmin = searchParams.get('isAdmin') === 'true';
 
-    if (error || !token) {
-      toast.error("Google sign-in failed. Please try again.");
-      navigate("/sign-in");
-      return;
+    if (token) {
+      localStorage.setItem('token', token);
+      localStorage.setItem('isAdmin', isAdmin ? 'true' : 'false');
+      toast.success('Signed in with Google successfully');
+      navigate(isAdmin ? '/admin' : '/profile');
+    } else {
+      toast.error('Google sign-in failed');
+      navigate('/sign-in');
     }
-
-    // Save token + user info
-    localStorage.setItem("token",   token);
-    localStorage.setItem("isAdmin", "false");  // ← always false for Google
-    if (name) localStorage.setItem("userName", decodeURIComponent(name));
-
-  
-
-    toast.success(`Welcome back, ${decodeURIComponent(name || "there")}!`);
-    navigate("/account");
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#faf8f5]">
-      <div className="text-center space-y-3">
-        <div className="w-10 h-10 border-3 border-[#457358] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-gray-500 text-sm">Signing you in with Google...</p>
-      </div>
+    <div className="min-h-screen flex items-center justify-center">
+      <p className="text-gray-600">Signing you in...</p>
     </div>
   );
-}
+};
+
+export default AuthCallback;

@@ -152,7 +152,7 @@ useEffect(() => {
           </span>
         </p>
 
-         {/* <div className="w-full flex items-center my-4">
+         <div className="w-full flex items-center my-4">
           <div className="flex-grow h-px bg-gray-300"></div>
           <span className="px-3 text-sm">or</span>
           <div className="flex-grow h-px bg-gray-300"></div>
@@ -173,7 +173,7 @@ useEffect(() => {
   <span className="text-gray-700 font-semibold text-sm">
     Continue with Google
   </span>
-</button> */}
+</button>
       </div>
     </div>
   );
