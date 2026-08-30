@@ -18,6 +18,7 @@ const Testimonials = lazy(() => import("./home/Testimonials"));
 import SpecialServicesSkeleton from "../skeleton/SpecialServicesSkeleton";
 import TestimonialsSkeleton from "../skeleton/TestimonialsSkeleton";
 import Achievements from "./home/Achievements";
+import InstagramReels from "./home/InstagramReels";
 import SEO from "./SEO"
 
 /* ---------------- Intersection Observer Hook ---------------- */
@@ -95,6 +96,10 @@ const Home = () => {
          <Suspense fallback={<TestimonialsSkeleton />}>
         <Testimonials />
       </Suspense>
+      </LazySection>
+
+      <LazySection>
+        <InstagramReels />
       </LazySection>
      </main>
 
