@@ -47,7 +47,7 @@ const StatsSection = () => {
         <div className="flex flex-col items-center justify-center bg-white p-6 w-[200px] shadow-md rounded-lg">
           <img src={image1} alt="customers" decoding="async" loading="lazy" className="w-[100px]" />
           <h3>
-            <span className="text-2xl lg:text-3xl text-[#b50b0b] font-semibold">2000</span>
+            <span className="text-2xl lg:text-3xl text-[#b50b0b] font-semibold">6000</span>
             <sup className="text-xl text-[#898888]">+</sup>
           </h3>
           <p className="font-bold">Happy Customers</p>
@@ -65,7 +65,7 @@ const StatsSection = () => {
         <div className="flex flex-col items-center justify-center bg-white shadow-md rounded-lg p-6 w-[200px]">
           <img src={image3} alt="pets served" decoding="async" loading="lazy" className="w-[100px]" />
           <h3>
-            <span className="text-2xl lg:text-3xl text-[#b50b0b] font-semibold">1200</span>
+            <span className="text-2xl lg:text-3xl text-[#b50b0b] font-semibold">5000</span>
             <sup className="text-xl text-[#898888]">+</sup>
           </h3>
           <p className="font-bold">Pets Served</p>
@@ -100,8 +100,7 @@ const StatsSection = () => {
         </h2>
 
         <p className="text-center md:text-left">
-          We work closely with leading veterinary institutions and partners to
-          advance animal health
+          We work closely with leading government/private veterinary institutions, government/private veterinary clinics, and partners to advance animal health
         </p>
 
         {/* PARTNERS INFINITE SCROLL */}
