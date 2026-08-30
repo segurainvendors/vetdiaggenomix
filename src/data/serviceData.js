@@ -260,10 +260,10 @@ ldh: {
   Applicablefor: "Dogs",
 },
 cpl: {
-  title: "Canine Pancreatic Lipase (cPL)",
+  title: "Canine Pancreatic Lipase",
   image: img,
   description:
-    "cPL test specifically evaluates pancreatic lipase levels to accurately diagnose pancreatitis in dogs.",
+    "Canine Pancreatic Lipase test specifically evaluates pancreatic lipase levels to accurately diagnose pancreatitis in dogs.",
   points:
     "Diagnose Pancreatitis-Assess Pancreatic Function-Monitor Recovery",
   sampletype: "Blood",
