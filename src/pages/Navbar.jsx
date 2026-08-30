@@ -302,7 +302,7 @@ const Navbar = () => {
                         </li>
                         <li>
                           <NavLink to="/services/cpl" className="block py-1 hover:text-[#b50b0b]">
-                            Canine Pancreatic Lipase (cPL)
+                            Canine Pancreatic Lipase
                           </NavLink>
                         </li>
                       </ul>
