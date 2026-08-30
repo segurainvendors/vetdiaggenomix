@@ -1,12 +1,17 @@
-import { useRef, useState, useEffect } from "react";
-import { FaInstagram, FaChevronLeft, FaChevronRight, FaPlay } from "react-icons/fa";
+import { useRef, useState, useEffect, useCallback } from "react";
+import {
+  FaInstagram,
+  FaChevronLeft,
+  FaChevronRight,
+  FaVolumeMute,
+  FaVolumeUp,
+} from "react-icons/fa";
 
 /* ───────────────────────────────────────────────────────────
    🔧  REEL CONFIGURATION  — Edit this array to add / remove reels.
        Each entry needs:
          • url       → full Instagram reel link
-         • thumbnail → (optional) custom thumbnail image URL
-         • caption   → short label shown on hover
+         • caption   → short label shown on the card
    ─────────────────────────────────────────────────────────── */
 const REELS = [
   {
@@ -49,15 +54,98 @@ const getReelId = (url) => {
   return match ? match[1] : "";
 };
 
-/* ── helper: Instagram embed thumbnail URL ── */
-const getThumbnail = (url) => {
+/* ── helper: build an embed URL for the reel ── */
+const getEmbedUrl = (url) => {
   const id = getReelId(url);
-  // Instagram oEmbed thumbnail — works for public reels
-  return `https://www.instagram.com/p/${id}/media/?size=l`;
+  // Instagram embed URL — autoplay is controlled via the embed itself
+  return `https://www.instagram.com/reel/${id}/embed/`;
 };
 
 /* ================================================================
-   COMPONENT
+   REEL CARD — each reel is an embedded Instagram iframe
+   ================================================================ */
+const ReelCard = ({ reel, index }) => {
+  const embedUrl = getEmbedUrl(reel.url);
+
+  return (
+    <div
+      className="flex-shrink-0 group"
+      style={{ width: 280 }}
+    >
+      <div
+        className="relative rounded-2xl overflow-hidden transition-all duration-500 group-hover:scale-[1.02]"
+        style={{
+          aspectRatio: "9/16",
+          background: "#f5f5f5",
+          boxShadow: "0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04)",
+        }}
+      >
+        {/* Instagram embed iframe */}
+        <iframe
+          src={embedUrl}
+          title={reel.caption}
+          frameBorder="0"
+          allowFullScreen
+          allow="autoplay; encrypted-media"
+          loading={index < 4 ? "eager" : "lazy"}
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            border: "none",
+          }}
+        />
+
+        {/* Click-through overlay to Instagram */}
+        <a
+          href={reel.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="absolute inset-0 z-30"
+          aria-label={`Watch ${reel.caption} on Instagram`}
+          style={{ background: "transparent" }}
+        />
+
+        {/* Bottom gradient + caption */}
+        <div
+          className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none"
+          style={{
+            background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%)",
+            padding: "48px 16px 16px",
+          }}
+        >
+          <p className="text-white text-sm font-semibold drop-shadow-lg">
+            {reel.caption}
+          </p>
+          <div className="flex items-center gap-1.5 mt-2">
+            <FaInstagram className="text-white" size={12} />
+            <span className="text-white/80 text-xs font-medium">
+              Watch on Instagram
+            </span>
+          </div>
+        </div>
+
+        {/* Top-right Instagram badge */}
+        <div className="absolute top-3 right-3 z-20 pointer-events-none">
+          <div
+            className="w-8 h-8 rounded-lg flex items-center justify-center"
+            style={{
+              background: "rgba(181,11,11,0.85)",
+              backdropFilter: "blur(8px)",
+            }}
+          >
+            <FaInstagram className="text-white" size={14} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ================================================================
+   MAIN COMPONENT
    ================================================================ */
 const InstagramReels = () => {
   const scrollRef = useRef(null);
@@ -65,7 +153,7 @@ const InstagramReels = () => {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // Duplicate the reels for seamless infinite marquee
+  // Duplicate for infinite marquee
   const duplicatedReels = [...REELS, ...REELS];
 
   /* ── auto-scroll (right-to-left marquee) ── */
@@ -74,13 +162,11 @@ const InstagramReels = () => {
     if (!container) return;
 
     let animId;
-    const speed = 0.8; // px per frame
+    const speed = 0.6; // px per frame
 
     const step = () => {
       if (!isPaused && container) {
         container.scrollLeft += speed;
-
-        // Reset scroll when we've scrolled through the first set
         const halfScroll = container.scrollWidth / 2;
         if (container.scrollLeft >= halfScroll) {
           container.scrollLeft = 0;
@@ -97,18 +183,18 @@ const InstagramReels = () => {
   const scroll = (dir) => {
     const container = scrollRef.current;
     if (!container) return;
-    const cardWidth = 280 + 24; // card width + gap
+    const cardWidth = 280 + 24;
     container.scrollBy({ left: dir * cardWidth * 2, behavior: "smooth" });
   };
 
-  const updateScrollButtons = () => {
+  const updateScrollButtons = useCallback(() => {
     const container = scrollRef.current;
     if (!container) return;
     setCanScrollLeft(container.scrollLeft > 10);
     setCanScrollRight(
       container.scrollLeft < container.scrollWidth - container.clientWidth - 10
     );
-  };
+  }, []);
 
   useEffect(() => {
     const container = scrollRef.current;
@@ -116,42 +202,22 @@ const InstagramReels = () => {
     container.addEventListener("scroll", updateScrollButtons, { passive: true });
     updateScrollButtons();
     return () => container.removeEventListener("scroll", updateScrollButtons);
-  }, []);
+  }, [updateScrollButtons]);
 
   return (
     <section
       id="instagram-testimonials"
       className="relative w-full py-16 md:py-24 overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(135deg, #0f0c29 0%, #1a1035 40%, #24243e 100%)",
-      }}
+      style={{ background: "#ffffff" }}
     >
-      {/* ── decorative gradient blurs ── */}
-      <div
-        className="absolute top-0 left-0 w-72 h-72 rounded-full opacity-20 blur-3xl pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, #833ab4 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-15 blur-3xl pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, #fd1d1d 0%, transparent 70%)",
-        }}
-      />
-
       {/* ── header ── */}
       <div className="relative z-10 text-center mb-12 px-4">
         {/* Instagram badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-5 text-sm font-medium tracking-wide"
+        <div
+          className="inline-flex items-center gap-2 px-5 py-2 rounded-full mb-5 text-sm font-semibold tracking-wide"
           style={{
-            background:
-              "linear-gradient(135deg, rgba(131,58,180,0.25), rgba(253,29,29,0.25), rgba(252,176,69,0.25))",
-            border: "1px solid rgba(255,255,255,0.12)",
-            color: "#e1bee7",
+            background: "linear-gradient(135deg, #b50b0b, #d4342a)",
+            color: "#fff",
           }}
         >
           <FaInstagram className="text-base" />
@@ -160,26 +226,13 @@ const InstagramReels = () => {
 
         <h2
           className="text-3xl md:text-5xl font-extrabold mb-4"
-          style={{
-            background:
-              "linear-gradient(135deg, #ffffff 30%, #e1bee7 60%, #f48fb1 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-          }}
+          style={{ color: "#1a1a1a" }}
         >
           Testimonials
         </h2>
-        <p className="text-gray-400 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+        <p className="text-gray-500 text-base md:text-lg max-w-xl mx-auto leading-relaxed">
           Our client testimonials with{" "}
-          <span
-            style={{
-              background:
-                "linear-gradient(90deg, #833ab4, #fd1d1d, #fcb045)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontWeight: 700,
-            }}
-          >
+          <span style={{ color: "#b50b0b", fontWeight: 700 }}>
             VetDiagGenomix
           </span>
         </p>
@@ -191,15 +244,11 @@ const InstagramReels = () => {
         <button
           onClick={() => scroll(-1)}
           aria-label="Scroll left"
-          className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center rounded-full shadow-lg transition-all duration-300"
+          className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-110"
           style={{
-            background: canScrollLeft
-              ? "linear-gradient(135deg, #833ab4, #fd1d1d)"
-              : "rgba(255,255,255,0.08)",
-            color: "#fff",
+            background: canScrollLeft ? "#b50b0b" : "#e5e5e5",
+            color: canScrollLeft ? "#fff" : "#999",
             cursor: canScrollLeft ? "pointer" : "default",
-            opacity: canScrollLeft ? 1 : 0.4,
-            backdropFilter: "blur(12px)",
           }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -211,15 +260,11 @@ const InstagramReels = () => {
         <button
           onClick={() => scroll(1)}
           aria-label="Scroll right"
-          className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 items-center justify-center rounded-full shadow-lg transition-all duration-300"
+          className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-30 w-12 h-12 items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-110"
           style={{
-            background: canScrollRight
-              ? "linear-gradient(135deg, #833ab4, #fd1d1d)"
-              : "rgba(255,255,255,0.08)",
-            color: "#fff",
+            background: canScrollRight ? "#b50b0b" : "#e5e5e5",
+            color: canScrollRight ? "#fff" : "#999",
             cursor: canScrollRight ? "pointer" : "default",
-            opacity: canScrollRight ? 1 : 0.4,
-            backdropFilter: "blur(12px)",
           }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -240,97 +285,7 @@ const InstagramReels = () => {
           }}
         >
           {duplicatedReels.map((reel, idx) => (
-            <a
-              key={idx}
-              href={reel.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex-shrink-0"
-              style={{ width: 280 }}
-            >
-              {/* ── reel card ── */}
-              <div
-                className="relative rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 group-hover:scale-[1.03] group-hover:shadow-[0_0_40px_rgba(131,58,180,0.3)]"
-                style={{
-                  aspectRatio: "9/16",
-                  background:
-                    "linear-gradient(180deg, #1a1035 0%, #24243e 100%)",
-                }}
-              >
-                {/* thumbnail / embed placeholder */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div
-                    className="absolute inset-0 opacity-60"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%)",
-                    }}
-                  />
-                  {/* Instagram icon watermark */}
-                  <FaInstagram
-                    className="relative z-10 text-white/20"
-                    size={72}
-                  />
-                </div>
-
-                {/* play button overlay */}
-                <div className="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center shadow-xl"
-                    style={{
-                      background: "rgba(255,255,255,0.15)",
-                      backdropFilter: "blur(12px)",
-                      border: "2px solid rgba(255,255,255,0.3)",
-                    }}
-                  >
-                    <FaPlay className="text-white ml-1" size={22} />
-                  </div>
-                </div>
-
-                {/* gradient overlay at bottom */}
-                <div
-                  className="absolute bottom-0 left-0 right-0 h-32 z-10"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(0,0,0,0.8), transparent)",
-                  }}
-                />
-
-                {/* caption + IG link badge */}
-                <div className="absolute bottom-0 left-0 right-0 p-4 z-20">
-                  <p className="text-white text-sm font-semibold mb-2 drop-shadow-lg">
-                    {reel.caption}
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <div
-                      className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
-                      style={{
-                        background:
-                          "linear-gradient(135deg, rgba(131,58,180,0.6), rgba(253,29,29,0.6))",
-                        backdropFilter: "blur(8px)",
-                        color: "#fff",
-                      }}
-                    >
-                      <FaInstagram size={12} />
-                      Watch on Instagram
-                    </div>
-                  </div>
-                </div>
-
-                {/* top-right IG badge */}
-                <div className="absolute top-3 right-3 z-20">
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center"
-                    style={{
-                      background: "rgba(255,255,255,0.12)",
-                      backdropFilter: "blur(8px)",
-                    }}
-                  >
-                    <FaInstagram className="text-white" size={16} />
-                  </div>
-                </div>
-              </div>
-            </a>
+            <ReelCard key={idx} reel={reel} index={idx} />
           ))}
         </div>
       </div>
@@ -341,10 +296,10 @@ const InstagramReels = () => {
           href="https://www.instagram.com/vetdiaggenomix/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(131,58,180,0.4)]"
+          className="inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-white font-semibold text-sm tracking-wide transition-all duration-300 hover:scale-105"
           style={{
-            background:
-              "linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045)",
+            background: "#b50b0b",
+            boxShadow: "0 4px 20px rgba(181,11,11,0.3)",
           }}
         >
           <FaInstagram size={18} />
