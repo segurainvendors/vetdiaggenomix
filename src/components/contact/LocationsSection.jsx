@@ -10,38 +10,59 @@ import { MapPin, Clock, Phone, Mail } from "lucide-react";
 const LocationsSection = () => {
      const [activeLocation, setActiveLocation] = useState("Vijayawada");
 
-  const locations = [
-    {
-      name: "Vijayawada",
-      mapEmbed : "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2784.4663979785387!2d80.66723107514508!3d16.499416984244267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDI5JzU3LjkiTiA4MMKwNDAnMTEuMyJF!5e1!3m2!1sen!2sin!4v1782989381746!5m2!1sen!2sin",
-      address: "D. No. 59a, 73/1-11, High School Rd, Maruti Colony, Patamata, Benz Circle, Vijayawada, Andhra Pradesh 520010.",
-      start:"Mon - Sat: 08:00 AM - 08:00 PM",
-      close:"Sun: 08:00 AM - 01:00 PM",
-      contact:"+91 6301867331",
-      alternate:"+91 6281789372",
-      mail:"admin@vetdiaggenomix.com"
-    },
-    {
-      name: "Yalamanchili",
-      mapEmbed : "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2784.4663979785387!2d80.66723107514508!3d16.499416984244267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDI5JzU3LjkiTiA4MMKwNDAnMTEuMyJF!5e1!3m2!1sen!2sin!4v1782989381746!5m2!1sen!2sin",
-      address: "456 NH Road, Yalamanchili, Andhra Pradesh, India",
-      start:"Mon - Sat: 08:00 AM - 08:00 PM",
-      close:"Sun: 08:00 AM - 01:00 PM",
-      contact:"+91 6301867331",
-      alternate:"+91 6281789372",
-      mail:"admin@vetdiaggenomix.com"
-    },
-    {
-      name: "Visakhapatnam",
-      mapEmbed : "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2784.4663979785387!2d80.66723107514508!3d16.499416984244267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDI5JzU3LjkiTiA4MMKwNDAnMTEuMyJF!5e1!3m2!1sen!2sin!4v1782989381746!5m2!1sen!2sin",
-      address: "789 Beach Road, Visakhapatnam, Andhra Pradesh, India",
-      start:"Mon - Sat: 08:00 AM - 08:00 PM",
-      close:"Sun: 08:00 AM - 01:00 PM",
-      contact:"+91 6301867331",
-      alternate:"+91 6281789372",
-      mail:"admin@vetdiaggenomix.com"
-    },
-  ];
+ 
+const locations = [
+  {
+    name: "Vijayawada",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2784.4663979785387!2d80.66723107514508!3d16.499416984244267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDI5JzU3LjkiTiA4MMKwNDAnMTEuMyJF!5e1!3m2!1sen!2sin!4v1782989381746!5m2!1sen!2sin",
+    address: "D. No. 59a, 73/1-11, High School Rd, Maruti Colony, Patamata, Benz Circle, Vijayawada, Andhra Pradesh 520010.",
+    start: "Mon - Sat: 08:00 AM - 08:00 PM",
+    close: "Sun: 08:00 AM - 01:00 PM",
+    contact: "+91 6301867331",
+    alternate: "+91 6281789372",
+    mail: "admin@vetdiaggenomix.com"
+  },
+  {
+    name: "Yalamanchili",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2784.4663979785387!2d80.66723107514508!3d16.499416984244267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDI5JzU3LjkiTiA4MMKwNDAnMTEuMyJF!5e1!3m2!1sen!2sin!4v1782989381746!5m2!1sen!2sin",
+    address: "456 NH Road, Yalamanchili, Andhra Pradesh, India",
+    start: "Mon - Sat: 08:00 AM - 08:00 PM",
+    close: "Sun: 08:00 AM - 01:00 PM",
+    contact: "+91 6301867331",
+    alternate: "+91 6281789372",
+    mail: "admin@vetdiaggenomix.com"
+  },
+  {
+    name: "Visakhapatnam",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d2784.4663979785387!2d80.66723107514508!3d16.499416984244267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTbCsDI5JzU3LjkiTiA4MMKwNDAnMTEuMyJF!5e1!3m2!1sen!2sin!4v1782989381746!5m2!1sen!2sin",
+    address: "789 Beach Road, Visakhapatnam, Andhra Pradesh, India",
+    start: "Mon - Sat: 08:00 AM - 08:00 PM",
+    close: "Sun: 08:00 AM - 01:00 PM",
+    contact: "+91 6301867331",
+    alternate: "+91 6281789372",
+    mail: "admin@vetdiaggenomix.com"
+  },
+  {
+    name: "Hyderabad",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.4847624048252!2d78.32522709999999!3d17.4364971!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb93fe35730e8f%3A0x8c2f602ca8fd3f8f!2sVetDiag%20Genomix%20Pvt.%20Ltd!5e0!3m2!1sen!2sin!4v1797321625402!5m2!1sen!2sin",
+    address: "NIAB Road, Wipro Circle Rd, opp. Journalist Colony Road, near Gowlidoddy, Extended, Gachibowli, Hyderabad, Telangana 500032",
+    start: "Mon - Sat: 08:00 AM - 08:00 PM",
+    close: "Sun: 08:00 AM - 01:00 PM",
+    contact: "+91 6301867331",
+    alternate: "+91 6281789372",
+    mail: "admin@vetdiaggenomix.com"
+  },
+  {
+    name: "Bengaluru",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.230573896404!2d77.6432452!3d13.0209837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17dc7c1c3cd7%3A0x22a80a20a6cbff37!2sVetdiag%20Genomix%20Pvt.Ltd!5e0!3m2!1sen!2sin!4v1797321691012!5m2!1sen!2sin",
+    address: "88254-HRBR LAYOUT IIND BLOCK BANASAWADI 5DM/304/A, Bengaluru, Karnataka 560043",
+    start: "Mon - Sat: 08:00 AM - 08:00 PM",
+    close: "Sun: 08:00 AM - 01:00 PM",
+    contact: "+91 6301867331",
+    alternate: "+91 6281789372",
+    mail: "admin@vetdiaggenomix.com"
+  }
+];
 
   const activeData = locations.find((loc) => loc.name === activeLocation);
   return (
