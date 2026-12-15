@@ -120,7 +120,7 @@ const Experts = () => {
               </h3>
 
               <p className="font-semibold h-[40px]">
-                {index === 0 ? "Founder (CEO) - Vetdiaggenmix" : "Co-Founder (COO) - Vetdiaggenmix"}
+                {index === 0 ? "Founder (CEO) - Vetdiag Genomix Pvt Ltd" : "Co-Founder (COO) - Vetdiag Genomix Pvt Ltd"}
               </p>
 
               <div className="w-20 h-[1px] bg-[#b50b0b] mx-auto my-3" />
